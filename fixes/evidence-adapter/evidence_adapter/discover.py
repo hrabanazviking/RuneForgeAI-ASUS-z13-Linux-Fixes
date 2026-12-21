@@ -234,7 +234,12 @@ def discover_manifest(root="/", run_commands=True):
     versions = {}
     if run_commands:
         for name, argv in VERSION_COMMANDS.items():
-            versions[name] = (_run(argv) or "").strip() or None
+            val = (_run(argv) or "").strip()
+            # dpkg-query can print a multi-arch version twice back to
+            # back; collapse an exact doubled string.
+            if len(val) % 2 == 0 and val[: len(val) // 2] == val[len(val) // 2:]:
+                val = val[: len(val) // 2]
+            versions[name] = val or None
         vulk = versions.pop("vulkan_summary", None)
         if vulk:
             m = re.search(r"driverInfo\s*=\s*(.+)", vulk)
