@@ -1,0 +1,2 @@
+[  100.000000] kernel: sampler heartbeat ok
+[  210.000000] Memory cgroup out of memory: Killed process 777 (worker) in cgroup /user.slice/job.scope

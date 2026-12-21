@@ -1,0 +1,5 @@
+[   50.000000] amdgpu: ring gfx_0.0.0 timeout, signaled seq=100, emitted seq=101
+[   50.100000] amdgpu:   Process sddm-greeter-qt pid 900 thread sddm-greet:cs0 pid 901
+[   52.000000] amdgpu: ring gfx_0.0.0 timeout, signaled seq=102, emitted seq=103
+[   52.100000] amdgpu:   Process sddm-greeter-qt pid 900 thread sddm-greet:cs0 pid 901
+[   54.000000] amdgpu: Ring gfx_0.0.0 reset succeeded
