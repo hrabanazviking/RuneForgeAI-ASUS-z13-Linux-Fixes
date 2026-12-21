@@ -167,7 +167,11 @@ def discover_cgroup(root="/", proc_root=None):
         found[fname] = raw.strip() if raw is not None else None
     out["present"] = any(v is not None for v in found.values())
     out["files"] = found
-    events = _kv(found.get("memory.events.local") or "")
+    events = {}
+    for line in (found.get("memory.events.local") or "").splitlines():
+        parts = line.split()
+        if len(parts) == 2:
+            events[parts[0]] = parts[1]
     out["memory_events_local"] = {
         k: (int(v) if v.isdigit() else v)
         for k, v in events.items()
