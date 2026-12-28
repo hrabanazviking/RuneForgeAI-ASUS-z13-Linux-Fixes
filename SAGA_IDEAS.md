@@ -123,3 +123,17 @@ Source revision: Default branch `main` at [`885c880730ab`](https://github.com/hr
 2. In failed-unit-report.sh use one captured system failed-unit snapshot for both summary and displayed rows, avoiding disagreement if unit state changes between two commands; test a changing stub result.
 3. In failed-unit-report.sh append a complete report as a single bounded record under a local log-writer lock to reduce mixed reports when scheduled invocations overlap; check concurrent synthetic report text in a temporary file.
 4. In failed-unit-report.sh distinguish no filter matches from the inspection command failing and record the number of suppressed known-noise entries, improving interpretability; test three fake output categories without running systemctl.
+
+## 2026-12-28
+
+Default branch `main` at [`0e5bdf297f86`](https://github.com/hrabanazviking/RuneForgeAI-ASUS-z13-Linux-Fixes/tree/0e5bdf297f86e1e3593cccdea5d4c02acdceb145); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned source/document review; static, proposal only; cumulative SAGA_IDEAS.md checked.
+
+1. Documentation proposal: in fixes/grub-flags/NOTES.md Verify record the independent functional evidence for wake and brightness behavior apart from `/proc/cmdline` configuration evidence; compare a mock correct-flags but failed wake result.
+2. Documentation proposal: in fixes/grub-flags/NOTES.md Apply explicitly describe checking a pre-existing display-mask value before recommending changes, including the bitwise merge issue; review a fictional configuration carrying other display debugging bits, without editing a machine.
+3. Documentation proposal: in fixes/grub-flags/NOTES.md Caveats add a read-only before/after idle-power evidence worksheet with elapsed sample interval and conditions, distinguishing the documented trade-off from a newly measured effect; check a mock worksheet.
+4. Documentation proposal: in fixes/grub-flags/NOTES.md Verify separate bootloader visual check from kernel flag verification, since the GRUB graphics mode does not appear as the same runtime cmdline token; compare two mock proof records.
+5. Documentation proposal: in fixes/grub-flags/NOTES.md Apply reorder the documented backup step before editing the source configuration, so the reference copy actually captures the prior state; inspect the resulting checklist ordering only.
+
+Limitations: Documentation/contract proposals labeled, not code defects or executed tests.
