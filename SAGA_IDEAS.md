@@ -137,3 +137,20 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned source
 5. Documentation proposal: in fixes/grub-flags/NOTES.md Apply reorder the documented backup step before editing the source configuration, so the reference copy actually captures the prior state; inspect the resulting checklist ordering only.
 
 Limitations: Documentation/contract proposals labeled, not code defects or executed tests.
+
+## 2026-12-29
+
+Default branch `main` at [`ec55f54d2af0`](https://github.com/hrabanazviking/RuneForgeAI-ASUS-z13-Linux-Fixes/tree/ec55f54d2af0da798129080ff9c0eb4bcc21642b); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: fixes/pytorch-gfx1151/torch-health.py; cumulative SAGA_IDEAS.md checked.
+
+1. In fixes/pytorch-gfx1151/torch-health.py main set and record a reproducible fixture seed for the correctness-only probe, then use deterministic inputs to compare numeric regressions; test seed propagation with a fake torch adapter.
+2. In main separate nonfinite result checks from maxdiff threshold, avoiding an invalid numeric probe being described only as wrong; simulate finite, NaN and infinity without GPU use.
+3. In main check that the reported runtime is HIP and expected target identity before applying gfx1151-specific performance thresholds, labeling unsupported hardware separately; simulate CUDA-only and matching HIP metadata.
+4. In main make performance thresholds a named versioned profile and report which one applies, avoiding a generic different device being graded against the same target; check mock profile selection.
+5. In bench record total elapsed sample duration and number of iterations alongside derived TFLOPS so downstream comparisons can reject incomplete runs; check a fake timer.
+6. In bench validate positive finite elapsed duration before division and emit an unavailable-rate diagnostic on invalid timing; check zero and normal fake intervals.
+7. In main distinguish stress-loop stability from output-finiteness checks, recording whether numerical values remain finite rather than only completion; use small synthetic tensor stubs without actual GPU load.
+8. In main separate measurement stages behind deliberate CLI choices so identity-only review can avoid running benchmarks; test argument routing with mocks, no live device operations.
+
+Limitations: Static proposal-only inspection; no code executed, fewer than ten where warranted.
