@@ -154,3 +154,29 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: fixes/p
 8. In main separate measurement stages behind deliberate CLI choices so identity-only review can avoid running benchmarks; test argument routing with mocks, no live device operations.
 
 Limitations: Static proposal-only inspection; no code executed, fewer than ten where warranted.
+
+
+## 2026-12-30
+
+Default branch `main` at [`7ad8b89fcd69`](https://github.com/hrabanazviking/RuneForgeAI-ASUS-z13-Linux-Fixes/tree/7ad8b89fcd69bfd3a507e78e45eaf8e14751295d); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static sample: fixes/self-healing-reporting/failed-unit-report.sh, fixes/self-healing-reporting/service-health-summary.sh; cumulative SAGA_IDEAS.md reviewed; no execution.
+
+1. **fixes/self-healing-reporting/failed-unit-report.sh log write** — Check log directory creation and final append status before printing wrote message.
+   - Payoff: Avoid false report success on disk failure.
+   - Check: Mock failed mkdir or append.
+2. **fixes/self-healing-reporting/failed-unit-report.sh user failed filter** — Match known noise to exact unit-name field rather than entire row substring.
+   - Payoff: Avoid suppressing unrelated failures.
+   - Check: Mock failed-unit descriptions containing the noise label.
+3. **fixes/self-healing-reporting/service-health-summary.sh service loop** — Emit normalized systemd state and exit status separately per service.
+   - Payoff: Keep inactive versus unknown distinctions.
+   - Check: Compare mock active, failed and unavailable states.
+4. **fixes/self-healing-reporting/service-health-summary.sh ollama http** — Parse version JSON field with explicit invalid-response status rather than printing arbitrary body.
+   - Payoff: Make report stable and meaningful for automated readers.
+   - Check: Mock valid version and malformed response.
+5. **fixes/self-healing-reporting/service-health-summary.sh exit 0** — Retain diagnostic mode but offer explicit machine-readable aggregate health state separate from script execution success.
+   - Payoff: Allow monitoring without conflating script completion and service health.
+   - Check: Mock all healthy and one unavailable service.
+
+Coverage note: 5 substantive proposals supported by this sampled scope; no padding or runtime proof.
+
