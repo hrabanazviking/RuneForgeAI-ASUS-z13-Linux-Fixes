@@ -180,3 +180,25 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static sample
 
 Coverage note: 5 substantive proposals supported by this sampled scope; no padding or runtime proof.
 
+
+
+## 2026-12-31
+
+Default branch `main` at [`14215de5d6f7`](https://github.com/hrabanazviking/RuneForgeAI-ASUS-z13-Linux-Fixes/tree/14215de5d6f7e9fb4b2400f40c968722020f4bbf); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **fixes/pytorch-gfx1151/torch-health.py main** — Emit distinct machine-readable numeric correctness and throughput verdicts rather than a single merged word.
+   - Payoff: Supports comparing genuine numerical errors and performance regressions.
+   - Check: Mock correct but slow device and wrong but fast device.
+2. **fixes/pytorch-gfx1151/torch-health.py bench** — Record warmup count, matrix dtype and size with each result to make benchmark receipts reproducible.
+   - Payoff: Avoid misleading comparisons across invocation settings.
+   - Check: Compare two synthetic benchmark configurations.
+3. **fixes/pytorch-gfx1151/torch-health.py main** — Validate actual backend identity before labeling a result gfx1151 ROCm.
+   - Payoff: Makes reports portable without pretending other GPUs are equivalent.
+   - Check: Mock ROCm, CUDA and absent backend metadata.
+4. **fixes/battery-charge-cap/NOTES.md Verify** — Add a before/after verification record template including persistence across reboot separately from immediate readback.
+   - Payoff: Improves clarity of the tested outcome.
+   - Check: Review sample readbacks with conflicting values.
+
+Coverage note: 4 qualifying public proposals; bounded sample, no code changes or tests executed.
