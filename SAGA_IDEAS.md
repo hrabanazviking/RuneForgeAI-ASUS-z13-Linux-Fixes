@@ -202,3 +202,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Review sample readbacks with conflicting values.
 
 Coverage note: 4 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `main` at [`4ace9bbb8177`](https://github.com/hrabanazviking/RuneForgeAI-ASUS-z13-Linux-Fixes/tree/4ace9bbb8177623941a9405269fa69d6dc3345fc); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **fixes/power-thermal-watch/power-thermal-watch.sh sensor parsing** — Numeric validation: Emit unavailable fields for malformed readings before arithmetic rather than coercing to zero.
+   - Payoff: Avoid false cold sensor interpretation.
+   - Check: Mock absent, nonnumeric and zero input..
+2. **fixes/power-thermal-watch/power-thermal-watch.sh hwmon_by_name** — Disambiguate device identity: Select target using explicit device identity when several devices report same driver name.
+   - Payoff: Readings correspond to intended GPU.
+   - Check: Mock two amdgpu hwmon nodes..
+3. **fixes/power-thermal-watch/power-thermal-watch.sh sample timestamp** — Shared sample instant: Acquire one timestamp for sample and corresponding alerts.
+   - Payoff: Simpler correlation of records.
+   - Check: Mock boundary crossing clock..
+4. **fixes/power-thermal-watch/power-thermal-watch.sh main log append** — Write outcome: Report failure if main sample cannot be written.
+   - Payoff: Timer records missing monitoring.
+   - Check: Mock readonly destination..
+5. **fixes/power-thermal-watch/power-thermal-watch.sh threshold comparison** — Unknown alert status: Track unknown sensor availability separately from threshold not crossed.
+   - Payoff: Missing telemetry never reads as temperature OK.
+   - Check: Mock missing and below-threshold sensor..
+6. **fixes/torch-health-timer/torch-health-daily.sh per-environment loop** — Bound output and timeout: Define finite duration per synthetic probe and retain bounded diagnostic output.
+   - Payoff: Health report cannot stall indefinitely on test runner.
+   - Check: Mock hung subprocess without GPU..
+7. **fixes/torch-health-timer/torch-health-daily.sh missing venv** — Typed skip policy: Separate intentionally unconfigured optional environment from vanished configured environment.
+   - Payoff: Health summary avoids false failure and false success.
+   - Check: Mock configured missing and optional unset..
+8. **fixes/torch-health-timer/torch-health-daily.sh final verdict** — Record coverage independently: Report total configured environments, executed probes and failures explicitly.
+   - Payoff: All-skipped run cannot masquerade as validated.
+   - Check: Mock two valid and one unavailable configured environment..
+9. **fixes/home-snapshots/snapshot-home.sh retention pruning** — Prune result receipt: Record each mock retention outcome and mark incomplete cleanup visibly rather than hiding failure behind listing.
+   - Payoff: Monitoring identifies retention backlog.
+   - Check: Stub commands simulate failed retention action..
+10. **fixes/home-snapshots/snapshot-home.sh creation phase** — Staged retention policy test: Extract pure retention selection using explicit manifest of regimen-owned snapshots and compare expected keep set before any delete routine is called.
+   - Payoff: Protect unrelated recovery artifacts.
+   - Check: Synthetic manifest with mixed unrelated and regimen entries..
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
